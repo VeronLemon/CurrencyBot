@@ -1,0 +1,34 @@
+class CurrencyService:
+    MAIN_CURRENCIES = ["USD", "EUR", "CNY"]
+
+    def __init__(self, repository):
+        self.repository = repository
+
+    def get_main_rates(self):
+        currencies = self.repository.get_rates()
+
+        return [
+            currency for currency in currencies
+            if currency.code in self.MAIN_CURRENCIES
+        ]
+
+    def get_currency(self, code):
+        currencies = self.repository.get_rates()
+
+        for currency in currencies:
+            if currency.code == code.upper():
+                return currency
+
+        raise ValueError("Валюта не найдена")
+
+    def convert(self, amount, from_code, to_code):
+        if amount <= 0:
+            raise ValueError("Сумма должна быть больше нуля")
+
+        from_currency = self.get_currency(from_code)
+        to_currency = self.get_currency(to_code)
+
+        rubles = amount * from_currency.rate
+        result = rubles / to_currency.rate
+
+        return round(result, 2)
