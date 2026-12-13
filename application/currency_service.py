@@ -25,10 +25,20 @@ class CurrencyService:
         if amount <= 0:
             raise ValueError("Сумма должна быть больше нуля")
 
-        from_currency = self.get_currency(from_code)
-        to_currency = self.get_currency(to_code)
+        from_code = from_code.upper()
+        to_code = to_code.upper()
 
-        rubles = amount * from_currency.rate
-        result = rubles / to_currency.rate
+        if from_code == "RUB":
+            from_rate = 1
+        else:
+            from_rate = self.get_currency(from_code).rate
+
+        if to_code == "RUB":
+            to_rate = 1
+        else:
+            to_rate = self.get_currency(to_code).rate
+
+        rubles = amount * from_rate
+        result = rubles / to_rate
 
         return round(result, 2)
