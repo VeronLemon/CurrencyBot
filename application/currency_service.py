@@ -42,3 +42,12 @@ class CurrencyService:
         result = rubles / to_rate
 
         return round(result, 2)
+
+    def get_history(self, code, start_date, end_date):
+        currency = self.get_currency(code)
+
+        return self.repository.get_history(
+            currency.currency_id,
+            start_date,
+            end_date
+        )
